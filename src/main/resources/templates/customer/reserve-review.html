@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Review reservation')}"></head>
+<body class="theme-customer">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main class="container ov-section">
+    <div class="ov-card p-4 mx-auto" style="max-width: 760px;">
+        <h1 class="h3">Review your reservation</h1>
+        <p class="text-muted">Step 2 of 2: check the details, then submit. Nothing is saved until you press Submit.</p>
+
+        <dl class="row ov-dl">
+            <div class="col-md-6">
+                <dt>Event</dt><dd th:text="${event.eventName}">Event</dd>
+                <dt>Location</dt><dd th:text="${event.location}">Location</dd>
+                <dt>Date</dt><dd th:text="${#temporals.format(schedule.eventDate, 'EEEE, MMMM d, yyyy')}">Saturday, January 1, 2028</dd>
+                <dt>Time</dt><dd th:text="|${#temporals.format(schedule.startTime, 'h:mm a')} to ${#temporals.format(schedule.endTime, 'h:mm a')}|">9:00 AM to 11:00 AM</dd>
+            </div>
+            <div class="col-md-6">
+                <dt>Name</dt><dd th:text="${user.fullName}">Customer</dd>
+                <dt>Email</dt><dd th:text="${user.email}">email@example.com</dd>
+                <dt>Contact number</dt><dd th:text="${user.contactNumber}">0900</dd>
+                <dt>Remarks</dt>
+                <dd class="ov-prewrap" th:text="${reservationForm.remarks != null and !reservationForm.remarks.isBlank()} ? ${reservationForm.remarks} : 'None'">None</dd>
+            </div>
+        </dl>
+
+        <div class="alert alert-info">The reservation starts as <strong>Pending</strong> until the organizer confirms it. You can cancel it later from My reservations.</div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <form th:action="@{/customer/events/{id}/reserve(id=${event.id})}" th:object="${reservationForm}" method="post">
+                <input type="hidden" th:field="*{scheduleId}">
+                <input type="hidden" th:field="*{remarks}">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> Submit reservation</button>
+            </form>
+            <a class="btn btn-outline-primary"
+               th:href="@{/customer/events/{id}/reserve(id=${event.id}, scheduleId=${reservationForm.scheduleId}, remarks=${reservationForm.remarks})}">
+                <i class="bi bi-arrow-left"></i> Change</a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reservation details')}"></head>
+<body class="theme-organizer">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main class="container ov-section">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/organizer/reservations}">Reservations</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="|Reservation #${reservation.id}|">Reservation</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="ov-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                    <div>
+                        <h1 class="h3 mb-1" th:text="${reservation.event.eventName}">Event</h1>
+                        <p class="text-muted mb-0" th:text="|Reservation #${reservation.id}|">Reservation #1</p>
+                    </div>
+                    <span th:replace="~{fragments/components :: reservationBadge(${reservation.status})}"></span>
+                </div>
+                <dl class="row ov-dl">
+                    <div class="col-md-6">
+                        <dt>Date</dt>
+                        <dd th:text="${#temporals.format(reservation.schedule.eventDate, 'EEEE, MMMM d, yyyy')}">Saturday, January 1, 2028</dd>
+                        <dt>Time</dt>
+                        <dd th:text="|${#temporals.format(reservation.schedule.startTime, 'h:mm a')} to ${#temporals.format(reservation.schedule.endTime, 'h:mm a')}|">9:00 AM to 11:00 AM</dd>
+                        <dt>Location</dt>
+                        <dd th:text="${reservation.event.location}">Location</dd>
+                    </div>
+                    <div class="col-md-6">
+                        <dt>Remarks from customer</dt>
+                        <dd class="ov-prewrap" th:text="${reservation.remarks != null} ? ${reservation.remarks} : 'None'">None</dd>
+                        <dt>Submitted</dt>
+                        <dd th:text="${#temporals.format(reservation.createdAt, 'MMM d, yyyy h:mm a')}">Jan 1, 2028 9:00 AM</dd>
+                        <dt>Last updated</dt>
+                        <dd th:text="${#temporals.format(reservation.updatedAt, 'MMM d, yyyy h:mm a')}">Jan 1, 2028 9:00 AM</dd>
+                    </div>
+                </dl>
+
+                <h2 class="h5">Update status</h2>
+                <p class="text-muted small" th:if="${!reservation.confirmable and !reservation.rejectable and !reservation.organizerCancellable}">
+                    This reservation is <span th:text="${reservation.status.label.toLowerCase()}">cancelled</span> and can no longer be changed.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <form th:if="${reservation.confirmable}" th:action="@{/organizer/reservations/{id}/status(id=${reservation.id})}" method="post">
+                        <input type="hidden" name="status" value="CONFIRMED">
+                        <button type="submit" class="btn btn-success"><i class="bi bi-check-circle"></i> Confirm</button>
+                    </form>
+                    <form th:if="${reservation.rejectable}" th:action="@{/organizer/reservations/{id}/status(id=${reservation.id})}" method="post"
+                          data-confirm="Reject this reservation? The slot will open up again.">
+                        <input type="hidden" name="status" value="REJECTED">
+                        <button type="submit" class="btn btn-outline-danger"><i class="bi bi-x-circle"></i> Reject</button>
+                    </form>
+                    <form th:if="${reservation.organizerCancellable}" th:action="@{/organizer/reservations/{id}/status(id=${reservation.id})}" method="post"
+                          data-confirm="Cancel this reservation? The slot will open up again.">
+                        <input type="hidden" name="status" value="CANCELLED">
+                        <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-slash-circle"></i> Cancel</button>
+                    </form>
+                    <a class="btn btn-outline-dark" th:href="@{/organizer/reservations}"><i class="bi bi-arrow-left"></i> Back to list</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="ov-card p-4">
+                <h2 class="h5">Customer</h2>
+                <dl class="ov-dl mb-0">
+                    <dt>Name</dt><dd th:text="${reservation.customer.fullName}">Customer</dd>
+                    <dt>Email</dt><dd><a th:href="'mailto:' + ${reservation.customer.email}" th:text="${reservation.customer.email}">email</a></dd>
+                    <dt>Contact number</dt><dd class="mb-0" th:text="${reservation.customer.contactNumber}">0900</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body class="theme-public">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main>
+    <section class="ov-hero">
+        <div class="container">
+            <div class="ov-ticket">
+                <div class="ov-ticket__main">
+                    <h1>Find an event. Hold your slot.</h1>
+                    <p class="lead">OmniVent lists events with real dates and time slots. Pick one that is open,
+                        send your reservation, and the organizer confirms it.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-primary btn-lg" th:href="@{/events}">Browse events</a>
+                        <a class="btn btn-outline-primary btn-lg" th:href="@{/register}">Create an account</a>
+                    </div>
+                </div>
+                <div class="ov-ticket__stub">
+                    <h2 class="h5">Organizing an event?</h2>
+                    <p>Publish your schedule and handle every reservation from one dashboard.</p>
+                    <a class="btn btn-dark" th:href="@{/login}">Organizer log in</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container ov-section">
+        <h2 class="mb-4">How a reservation works</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="ov-step"><span class="ov-step__n">1</span>
+                    <h3 class="h5">Choose an event</h3>
+                    <p>Search by name or filter by category, then open an event to see its open dates and times.</p></div>
+            </div>
+            <div class="col-md-4">
+                <div class="ov-step"><span class="ov-step__n">2</span>
+                    <h3 class="h5">Reserve a slot</h3>
+                    <p>Pick one open slot, review the details, and submit. The slot is held for you right away.</p></div>
+            </div>
+            <div class="col-md-4">
+                <div class="ov-step"><span class="ov-step__n">3</span>
+                    <h3 class="h5">Get confirmed</h3>
+                    <p>The organizer confirms or rejects your request. Track the status in My reservations.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container ov-section pt-0" th:if="${!featured.isEmpty()}">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <h2 class="mb-0">Latest events</h2>
+            <a th:href="@{/events}">See all events <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4">
+            <th:block th:each="card : ${featured}">
+                <div th:replace="~{fragments/components :: eventCard(${card})}"></div>
+            </th:block>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

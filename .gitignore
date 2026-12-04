@@ -1,0 +1,9 @@
+target/
+uploads/*
+!uploads/.gitkeep
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/

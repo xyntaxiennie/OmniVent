@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage reservations')}"></head>
+<body class="theme-organizer">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main class="container ov-section">
+    <h1 class="h2 mb-3">Manage reservations</h1>
+
+    <form th:action="@{/organizer/reservations}" method="get" class="ov-card p-3 mb-4">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-6">
+                <label for="keyword" class="form-label mb-1">Search</label>
+                <input type="search" id="keyword" name="keyword" class="form-control" maxlength="100"
+                       placeholder="Customer name, email or event name" th:value="${keyword}">
+            </div>
+            <div class="col-md-4">
+                <label for="status" class="form-label mb-1">Status</label>
+                <select id="status" name="status" class="form-select">
+                    <option value="">All statuses</option>
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${selected == s}">Pending</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-dark"><i class="bi bi-funnel"></i> Filter</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="ov-card p-5 text-center" th:if="${reservations.isEmpty()}">
+        <i class="bi bi-journal-x fs-1 text-muted"></i>
+        <p class="mt-2 mb-0 text-muted">No reservations match.</p>
+    </div>
+
+    <div class="ov-table table-responsive" th:if="${!reservations.isEmpty()}">
+        <table class="table">
+            <thead><tr><th>#</th><th>Customer</th><th>Event</th><th>Date and time</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${reservations}">
+                <td th:text="${r.id}">1</td>
+                <td>
+                    <div class="fw-semibold" th:text="${r.customer.fullName}">Customer</div>
+                    <div class="small text-muted" th:text="${r.customer.email}">email</div>
+                </td>
+                <td th:text="${r.event.eventName}">Event</td>
+                <td>
+                    <span th:text="${#temporals.format(r.schedule.eventDate, 'MMM d, yyyy')}">Jan 1, 2028</span><br>
+                    <span class="small text-muted" th:text="|${#temporals.format(r.schedule.startTime, 'h:mm a')} to ${#temporals.format(r.schedule.endTime, 'h:mm a')}|">9:00 AM</span>
+                </td>
+                <td><span th:replace="~{fragments/components :: reservationBadge(${r.status})}"></span></td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-dark" th:href="@{/organizer/reservations/{id}(id=${r.id})}">Details</a>
+
+                    <form th:if="${r.confirmable}" th:action="@{/organizer/reservations/{id}/status(id=${r.id})}" method="post" class="d-inline">
+                        <input type="hidden" name="status" value="CONFIRMED"><input type="hidden" name="from" value="list">
+                        <button type="submit" class="btn btn-sm btn-success">Confirm</button>
+                    </form>
+                    <form th:if="${r.rejectable}" th:action="@{/organizer/reservations/{id}/status(id=${r.id})}" method="post" class="d-inline"
+                          data-confirm="Reject this reservation? The slot will open up again.">
+                        <input type="hidden" name="status" value="REJECTED"><input type="hidden" name="from" value="list">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                    </form>
+                    <form th:if="${r.organizerCancellable and r.status.name() == 'CONFIRMED'}" th:action="@{/organizer/reservations/{id}/status(id=${r.id})}" method="post" class="d-inline"
+                          data-confirm="Cancel this confirmed reservation? The slot will open up again.">
+                        <input type="hidden" name="status" value="CANCELLED"><input type="hidden" name="from" value="list">
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">Cancel</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

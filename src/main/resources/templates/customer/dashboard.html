@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My dashboard')}"></head>
+<body class="theme-customer">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main class="container ov-section">
+    <div class="ov-dash-head mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h1 class="h2 mb-1">Welcome back, <span th:text="${user.fullName}">Customer</span>!</h1>
+            <p class="text-muted mb-0">Here is a summary of your reservations.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-primary" th:href="@{/events}"><i class="bi bi-search"></i> Browse events</a>
+            <a class="btn btn-outline-primary" th:href="@{/customer/reservations}"><i class="bi bi-list-ul"></i> Reservation history</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg"><div class="ov-stat"><div class="ov-stat__value" th:text="${stats.total}">0</div><div class="ov-stat__label">Total reservations</div></div></div>
+        <div class="col-6 col-lg"><div class="ov-stat ov-stat--pending"><div class="ov-stat__value" th:text="${stats.pending}">0</div><div class="ov-stat__label">Pending</div></div></div>
+        <div class="col-6 col-lg"><div class="ov-stat ov-stat--confirmed"><div class="ov-stat__value" th:text="${stats.confirmed}">0</div><div class="ov-stat__label">Confirmed</div></div></div>
+        <div class="col-6 col-lg"><div class="ov-stat ov-stat--cancelled"><div class="ov-stat__value" th:text="${stats.cancelled}">0</div><div class="ov-stat__label">Cancelled</div></div></div>
+        <div class="col-12 col-lg"><div class="ov-stat ov-stat--rejected"><div class="ov-stat__value" th:text="${stats.rejected}">0</div><div class="ov-stat__label">Rejected</div></div></div>
+    </div>
+
+    <h2 class="h4 mb-3">Recent reservations</h2>
+    <div class="ov-card p-4 text-center mb-5" th:if="${recent.isEmpty()}">
+        <p class="mb-2 text-muted">You have not made any reservations yet.</p>
+        <a class="btn btn-primary mx-auto" style="width: fit-content;" th:href="@{/events}">Find an event</a>
+    </div>
+    <div class="ov-table table-responsive mb-5" th:if="${!recent.isEmpty()}">
+        <table class="table">
+            <thead><tr><th>Event</th><th>Date and time</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${recent}">
+                <td class="fw-semibold" th:text="${r.event.eventName}">Event</td>
+                <td>
+                    <span th:text="${#temporals.format(r.schedule.eventDate, 'MMM d, yyyy')}">Jan 1, 2028</span><br>
+                    <span class="small text-muted" th:text="|${#temporals.format(r.schedule.startTime, 'h:mm a')} to ${#temporals.format(r.schedule.endTime, 'h:mm a')}|">9:00 AM</span>
+                </td>
+                <td><span th:replace="~{fragments/components :: reservationBadge(${r.status})}"></span></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/customer/reservations/{id}(id=${r.id})}">View</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-end mb-3" th:if="${!featured.isEmpty()}">
+        <h2 class="h4 mb-0">Events you can reserve</h2>
+        <a th:href="@{/events}">All events <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4" th:if="${!featured.isEmpty()}">
+        <th:block th:each="card : ${featured}">
+            <div th:replace="~{fragments/components :: eventCard(${card})}"></div>
+        </th:block>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

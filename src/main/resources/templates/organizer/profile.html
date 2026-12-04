@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My profile')}"></head>
+<body class="theme-organizer">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main class="container ov-section">
+    <h1 class="h2 mb-4">My profile</h1>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="ov-card p-4">
+                <form th:action="@{/organizer/profile}" th:object="${profileForm}" method="post" novalidate>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" class="form-control" th:value="${user.email}" disabled>
+                        <div class="form-text">Your email is your login and cannot be changed.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fullName" class="form-label">Full name</label>
+                        <input type="text" id="fullName" class="form-control" th:field="*{fullName}" maxlength="100"
+                               th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'" required>
+                        <div class="invalid-feedback" th:errors="*{fullName}">Error</div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="contactNumber" class="form-label">Contact number</label>
+                        <input type="tel" id="contactNumber" class="form-control" th:field="*{contactNumber}" maxlength="20"
+                               th:classappend="${#fields.hasErrors('contactNumber')} ? 'is-invalid'" required>
+                        <div class="invalid-feedback" th:errors="*{contactNumber}">Error</div>
+                    </div>
+
+                    <h2 class="h5">Change password (optional)</h2>
+                    <div class="mb-3">
+                        <label for="currentPassword" class="form-label">Current password</label>
+                        <input type="password" id="currentPassword" class="form-control" th:field="*{currentPassword}"
+                               th:classappend="${#fields.hasErrors('currentPassword')} ? 'is-invalid'" autocomplete="current-password">
+                        <div class="invalid-feedback" th:errors="*{currentPassword}">Error</div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="newPassword" class="form-label">New password</label>
+                        <input type="password" id="newPassword" class="form-control" th:field="*{newPassword}" maxlength="64"
+                               th:classappend="${#fields.hasErrors('newPassword')} ? 'is-invalid'" autocomplete="new-password">
+                        <div class="form-text">Leave blank to keep your current password.</div>
+                        <div class="invalid-feedback" th:errors="*{newPassword}">Error</div>
+                    </div>
+                    <button type="submit" class="btn btn-dark">Save changes</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="ov-card p-4">
+                <h2 class="h5">Account</h2>
+                <p class="mb-1"><span class="text-muted">Member since</span> <span th:text="${#temporals.format(user.createdAt, 'MMMM d, yyyy')}">January 1, 2028</span></p>
+                <p class="mb-0"><span class="text-muted">Account type</span> Organizer</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

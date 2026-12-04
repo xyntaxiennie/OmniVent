@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer th:fragment="footer" class="ov-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span><i class="bi bi-ticket-perforated"></i> OmniVent: Event Reservation and Management System</span>
+        <span class="text-muted">&copy; <span th:text="${#temporals.year(#temporals.createNow())}">2026</span> OmniVent</span>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(${event.eventName})}"></head>
+<body class="theme-public">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main class="container ov-section">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/events}">Events</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="${event.eventName}">Event</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <img th:if="${event.image != null}" class="ov-hero-img mb-4" th:src="@{|/uploads/${event.image}|}" th:alt="${event.eventName}">
+            <div th:unless="${event.image != null}" class="ov-hero-img--placeholder mb-4" aria-hidden="true"><i class="bi bi-calendar-event"></i></div>
+
+            <span class="ov-status ov-status--available mb-2 d-inline-block" th:text="${event.category}">Category</span>
+            <h1 class="mb-2" th:text="${event.eventName}">Event name</h1>
+            <p class="text-muted"><i class="bi bi-geo-alt"></i> <span th:text="${event.location}">Location</span></p>
+            <h2 class="h5 mt-4">About this event</h2>
+            <p class="ov-prewrap" th:text="${event.description}">Description</p>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="ov-card p-3">
+                <h2 class="h4">Dates and times</h2>
+                <p class="text-muted small"
+                   th:text="${openCount == 0} ? 'No open slots right now.' : (${openCount == 1} ? '1 open slot' : |${openCount} open slots|)">3 open slots</p>
+
+                <p class="text-muted" th:if="${schedules.isEmpty()}">The organizer has not added any upcoming dates yet.</p>
+
+                <ul class="list-group list-group-flush" th:if="${!schedules.isEmpty()}">
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-center gap-2 flex-wrap" th:each="s : ${schedules}">
+                        <div>
+                            <div class="fw-semibold" th:text="${#temporals.format(s.eventDate, 'EEE, MMM d, yyyy')}">Sat, Jan 1, 2028</div>
+                            <div class="small text-muted"
+                                 th:text="|${#temporals.format(s.startTime, 'h:mm a')} to ${#temporals.format(s.endTime, 'h:mm a')}|">9:00 AM to 11:00 AM</div>
+                        </div>
+                        <div th:if="${s.available}">
+                            <span class="ov-status ov-status--available me-2">Available</span>
+                            <a sec:authorize="hasRole('CUSTOMER')" class="btn btn-sm btn-primary"
+                               th:href="@{/customer/events/{eid}/reserve(eid=${event.id}, scheduleId=${s.id})}">Reserve</a>
+                            <a sec:authorize="!isAuthenticated()" class="btn btn-sm btn-outline-primary"
+                               th:href="@{/login}">Log in to reserve</a>
+                        </div>
+                        <span th:unless="${s.available}" class="ov-status ov-status--booked">Booked</span>
+                    </li>
+                </ul>
+
+                <div class="alert alert-info mt-3 mb-0 small" sec:authorize="hasRole('ORGANIZER')">
+                    You are logged in as an organizer. Only customer accounts can reserve slots.
+                </div>
+                <div class="mt-3 small text-muted" sec:authorize="!isAuthenticated()">
+                    New here? <a th:href="@{/register}">Create a free account</a> to reserve a slot.
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Browse events')}"></head>
+<body class="theme-public">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main class="container ov-section">
+    <h1 class="mb-4">Browse events</h1>
+
+    <form th:action="@{/events}" method="get" class="ov-card p-3 mb-4">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-6">
+                <label for="q" class="form-label mb-1">Search</label>
+                <input type="search" id="q" name="q" class="form-control" maxlength="100"
+                       placeholder="Event name, place or keyword" th:value="${q}">
+            </div>
+            <div class="col-md-4">
+                <label for="category" class="form-label mb-1">Category</label>
+                <select id="category" name="category" class="form-select">
+                    <option value="">All categories</option>
+                    <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"
+                            th:selected="${c == category}">Category</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
+            </div>
+        </div>
+    </form>
+
+    <p class="text-muted" th:if="${!cards.isEmpty()}"
+       th:text="${cards.size() == 1} ? '1 event found' : |${cards.size()} events found|">3 events found</p>
+
+    <div class="row g-4" th:if="${!cards.isEmpty()}">
+        <th:block th:each="card : ${cards}">
+            <div th:replace="~{fragments/components :: eventCard(${card})}"></div>
+        </th:block>
+    </div>
+
+    <div class="ov-card p-5 text-center" th:if="${cards.isEmpty()}">
+        <i class="bi bi-calendar-x fs-1 text-muted"></i>
+        <h2 class="h4 mt-2">No events found</h2>
+        <p class="text-muted mx-auto" th:if="${!q.isEmpty() or !category.isEmpty()}">Try a different keyword or clear the filters.</p>
+        <p class="text-muted mx-auto" th:if="${q.isEmpty() and category.isEmpty()}">No events are published yet. Please check back soon.</p>
+        <a th:if="${!q.isEmpty() or !category.isEmpty()}" class="btn btn-outline-primary mx-auto" style="width: fit-content;" th:href="@{/events}">Clear filters</a>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

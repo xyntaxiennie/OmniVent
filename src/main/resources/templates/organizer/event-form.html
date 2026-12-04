@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${editing} ? 'Edit event' : 'Add event')}"></head>
+<body class="theme-organizer">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main class="container ov-section">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/organizer/events}">Events</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="${editing} ? 'Edit event' : 'Add event'">Add event</li>
+        </ol>
+    </nav>
+
+    <div class="ov-card p-4 mx-auto" style="max-width: 820px;">
+        <h1 class="h3 mb-4" th:text="${editing} ? 'Edit event' : 'Add a new event'">Add a new event</h1>
+
+        <form th:action="${editing} ? @{/organizer/events/{id}/edit(id=${event.id})} : @{/organizer/events/new}"
+              th:object="${eventForm}" method="post" enctype="multipart/form-data" novalidate>
+
+            <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}">
+                <div th:each="err : ${#fields.globalErrors()}" th:text="${err}">Error</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="eventName" class="form-label">Event name</label>
+                <input type="text" id="eventName" class="form-control" th:field="*{eventName}" maxlength="150"
+                       th:classappend="${#fields.hasErrors('eventName')} ? 'is-invalid'" required>
+                <div class="invalid-feedback" th:errors="*{eventName}">Error</div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="category" class="form-label">Category</label>
+                    <input type="text" id="category" class="form-control" th:field="*{category}" maxlength="60" list="categoryList"
+                           th:classappend="${#fields.hasErrors('category')} ? 'is-invalid'" required>
+                    <datalist id="categoryList">
+                        <option value="Conference"></option><option value="Workshop"></option><option value="Concert"></option>
+                        <option value="Seminar"></option><option value="Exhibition"></option><option value="Sports"></option>
+                        <option value="Wedding"></option><option value="Party"></option>
+                    </datalist>
+                    <div class="invalid-feedback" th:errors="*{category}">Error</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" id="location" class="form-control" th:field="*{location}" maxlength="200"
+                           th:classappend="${#fields.hasErrors('location')} ? 'is-invalid'" required>
+                    <div class="invalid-feedback" th:errors="*{location}">Error</div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" class="form-control" rows="6" maxlength="5000" th:field="*{description}"
+                          th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'" required></textarea>
+                <div class="invalid-feedback" th:errors="*{description}">Error</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="status" class="form-label">Status</label>
+                <select id="status" class="form-select" th:field="*{status}" th:classappend="${#fields.hasErrors('status')} ? 'is-invalid'">
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}">Published</option>
+                </select>
+                <div class="form-text">Only published events are visible to customers.</div>
+                <div class="invalid-feedback" th:errors="*{status}">Error</div>
+            </div>
+
+            <div class="mb-4">
+                <label for="imageFile" class="form-label">Event image</label>
+                <div class="mb-2" th:if="${editing and event.image != null}">
+                    <img class="ov-thumb" style="width: 120px; height: 80px;" th:src="@{|/uploads/${event.image}|}" alt="Current event image">
+                    <span class="small text-muted ms-2">Current image. Choose a new file only if you want to replace it.</span>
+                </div>
+                <input type="file" id="imageFile" name="imageFile" class="form-control" accept="image/jpeg,image/png,image/gif,image/webp">
+                <div class="form-text">JPG, PNG, GIF or WebP, up to 5 MB.</div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-dark" th:text="${editing} ? 'Save changes' : 'Create event'">Save</button>
+                <a class="btn btn-outline-secondary" th:href="@{/organizer/events}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

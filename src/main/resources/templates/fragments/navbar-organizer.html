@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark ov-nav ov-nav--organizer">
+    <div class="container">
+        <a class="navbar-brand ov-brand" th:href="@{/organizer/dashboard}"><i class="bi bi-ticket-perforated"></i> OmniVent <span class="ov-badge-role">Organizer</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ovNav"
+                aria-controls="ovNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="ovNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/organizer/dashboard}">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/organizer/events}">Events</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/organizer/reservations}">Reservations</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/organizer/profile}">Profile</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3">
+                <span class="small text-white-50" sec:authentication="name">organizer</span>
+                <form th:action="@{/logout}" method="post" class="m-0">
+                    <button type="submit" class="btn btn-outline-light">Log out</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

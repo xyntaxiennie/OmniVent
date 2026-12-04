@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('About')}"></head>
+<body class="theme-public">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main class="container ov-section">
+    <div class="row">
+        <div class="col-lg-8">
+            <h1 class="mb-3">About OmniVent</h1>
+            <p class="lead">OmniVent is an online place to browse events, check schedules, and reserve a time slot,
+                without calling or messaging an organizer first.</p>
+
+            <h2 class="h4 mt-5">For customers</h2>
+            <p>Create a free account, search and filter events, and reserve any open date and time. Your dashboard
+                shows every reservation and whether it is pending, confirmed, cancelled, or rejected. You can cancel
+                a reservation yourself when your plans change.</p>
+
+            <h2 class="h4 mt-4">For organizers</h2>
+            <p>Organizers create events with images and descriptions, publish dates and time slots, and decide on
+                each incoming reservation. When a reservation is cancelled or rejected, its slot opens up again
+                automatically.</p>
+
+            <h2 class="h4 mt-4">One slot, one booking</h2>
+            <p>Each time slot can hold only one active reservation. The system checks this on the server every time,
+                so two people cannot book the same slot.</p>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

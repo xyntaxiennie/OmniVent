@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Reservation status badge. Usage: <span th:replace="~{fragments/components :: reservationBadge(${r.status})}"></span> -->
+<span th:fragment="reservationBadge(status)" class="ov-status"
+      th:classappend="'ov-status--' + ${status.cssClass}" th:text="${status.label}">Pending</span>
+
+<!-- Event status badge (Published / Unpublished / Archived). -->
+<span th:fragment="eventBadge(status)" class="ov-status"
+      th:classappend="'ov-status--' + ${status.name().toLowerCase()}" th:text="${status.label}">Published</span>
+
+<!-- Event card used on Home, Browse Events and the customer dashboard. Usage: eventCard(${card}) where card is an EventCard. -->
+<div th:fragment="eventCard(card)" class="col-md-6 col-lg-4">
+    <div class="ov-card ov-event h-100 d-flex flex-column">
+        <div class="ov-event__img">
+            <img th:if="${card.event.image != null}" th:src="@{|/uploads/${card.event.image}|}"
+                 th:alt="${card.event.eventName}" loading="lazy">
+            <div th:unless="${card.event.image != null}" class="ov-event__placeholder" aria-hidden="true">
+                <i class="bi bi-calendar-event"></i>
+            </div>
+            <span class="ov-event__cat" th:text="${card.event.category}">Category</span>
+        </div>
+        <div class="p-3 d-flex flex-column flex-grow-1">
+            <h3 class="h5 mb-1" th:text="${card.event.eventName}">Event name</h3>
+            <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> <span th:text="${card.event.location}">Location</span></p>
+            <p class="small mb-3 ov-clamp" th:text="${card.event.description}">Description</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
+                <span class="small fw-semibold" th:classappend="${card.openSlots > 0} ? 'text-success' : 'text-muted'"
+                      th:text="${card.openSlots == 1} ? '1 open slot' : |${card.openSlots} open slots|">3 open slots</span>
+                <a class="btn btn-sm btn-primary" th:href="@{/events/{id}(id=${card.event.id})}">View details</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

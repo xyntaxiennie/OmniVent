@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg ov-nav">
+    <div class="container">
+        <a class="navbar-brand ov-brand" th:href="@{/}"><i class="bi bi-ticket-perforated"></i> OmniVent</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ovNav"
+                aria-controls="ovNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="ovNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/events}">Browse events</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
+            </ul>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-primary" th:href="@{/login}">Log in</a>
+                <a class="btn btn-primary" th:href="@{/register}">Create account</a>
+            </div>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* =====================================================================
+   OmniVent: BLACKPINK theme
+   A pure visual layer loaded AFTER omnivent.css. It changes colors only
+   (no layout, text or behavior). To go back to the original look, delete
+   the <link> to this file in templates/fragments/layout.html.
+   Palette: black #0A0A0C, charcoal #141417, hot pink #FF4FA3, soft pink #F8B4D0
+   ===================================================================== */
+:root {
+  --bp-black: #0A0A0C;
+  --bp-card: #141417;
+  --bp-card-2: #1C1C21;
+  --bp-line: #2E2E36;
+  --bp-pink: #FF4FA3;
+  --bp-pink-dark: #D92B85;
+  --bp-pink-soft: #F8B4D0;
+  --bp-text: #F5F5F7;
+  --bp-muted: #A9A9B5;
+  --bp-ok: #5FE3A5;
+  --bp-warn: #FFD866;
+  --bp-bad: #FF8A97;
+
+  /* Re-point the original palette variables */
+  --ov-ink: var(--bp-black);
+  --ov-spruce: var(--bp-pink);
+  --ov-spruce-dark: var(--bp-pink-dark);
+  --ov-marigold: var(--bp-pink-soft);
+  --ov-mist: var(--bp-black);
+  --ov-line: var(--bp-line);
+  --ov-accent: var(--bp-pink);
+
+  --bs-body-color: var(--bp-text);
+  --bs-body-bg: var(--bp-black);
+  --bs-secondary-color: var(--bp-muted);
+  --bs-link-color: var(--bp-pink);
+  --bs-link-hover-color: var(--bp-pink-soft);
+  --bs-border-color: var(--bp-line);
+  --bs-heading-color: #fff;
+  color-scheme: dark;
+}
+
+body, body.theme-customer, body.theme-public { background: var(--bp-black); color: var(--bp-text); }
+body.theme-customer  { --ov-accent: var(--bp-pink); }
+body.theme-organizer { --ov-accent: var(--bp-pink-soft); background: var(--bp-black); }
+h1, h2, h3, h4, h5, h6 { color: #fff; }
+a { color: var(--bp-pink); }
+a:hover { color: var(--bp-pink-soft); }
+.text-muted { color: var(--bp-muted) !important; }
+.text-success { color: var(--bp-ok) !important; }
+.text-danger, .invalid-feedback { color: var(--bp-bad) !important; }
+::selection { background: var(--bp-pink); color: #000; }
+hr { border-color: var(--bp-line); opacity: 1; }
+
+/* ---------- Navigation ---------- */
+.ov-nav { background: #000; border-bottom: 2px solid var(--bp-pink); box-shadow: 0 4px 24px rgba(255,79,163,.18); }
+.ov-nav .nav-link { color: var(--bp-text); }
+.ov-nav .nav-link:hover, .ov-nav .nav-link:focus { color: var(--bp-pink); }
+.ov-brand, .ov-nav .ov-brand { color: #fff; text-transform: uppercase; letter-spacing: .12em; }
+.ov-brand .bi { color: var(--bp-pink); filter: drop-shadow(0 0 6px rgba(255,79,163,.7)); }
+.ov-nav--organizer { background: #000; border-bottom: 2px solid var(--bp-pink-soft); }
+.ov-nav--organizer .nav-link { color: var(--bp-text); }
+.ov-nav--organizer .nav-link:hover { color: var(--bp-pink-soft); }
+.ov-nav--organizer .ov-brand, .ov-nav--organizer .ov-brand .bi { color: #fff; }
+.ov-nav--organizer .ov-brand .bi { color: var(--bp-pink-soft); }
+.ov-badge-role { background: var(--bp-pink); color: #000; letter-spacing: .06em; text-transform: uppercase; }
+.navbar-toggler { border-color: var(--bp-pink); }
+.navbar-toggler-icon { filter: invert(1); }
+.navbar .btn-light, .navbar .btn-outline-light { color: var(--bp-pink); border-color: var(--bp-pink); }
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  --bs-btn-color: #000; --bs-btn-bg: var(--bp-pink); --bs-btn-border-color: var(--bp-pink);
+  --bs-btn-hover-color: #000; --bs-btn-hover-bg: var(--bp-pink-soft); --bs-btn-hover-border-color: var(--bp-pink-soft);
+  --bs-btn-active-color: #000; --bs-btn-active-bg: var(--bp-pink-soft); --bs-btn-active-border-color: var(--bp-pink-soft);
+  --bs-btn-disabled-color: #000; --bs-btn-disabled-bg: var(--bp-pink); --bs-btn-disabled-border-color: var(--bp-pink);
+  box-shadow: 0 0 16px rgba(255,79,163,.28);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--bp-pink); --bs-btn-border-color: var(--bp-pink);
+  --bs-btn-hover-color: #000; --bs-btn-hover-bg: var(--bp-pink); --bs-btn-hover-border-color: var(--bp-pink);
+  --bs-btn-active-color: #000; --bs-btn-active-bg: var(--bp-pink); --bs-btn-active-border-color: var(--bp-pink);
+}
+.btn-dark {
+  --bs-btn-color: var(--bp-pink); --bs-btn-bg: #000; --bs-btn-border-color: var(--bp-pink);
+  --bs-btn-hover-color: #000; --bs-btn-hover-bg: var(--bp-pink); --bs-btn-hover-border-color: var(--bp-pink);
+  --bs-btn-active-color: #000; --bs-btn-active-bg: var(--bp-pink); --bs-btn-active-border-color: var(--bp-pink);
+}
+.btn-outline-dark {
+  --bs-btn-color: var(--bp-pink-soft); --bs-btn-border-color: var(--bp-pink-soft);
+  --bs-btn-hover-color: #000; --bs-btn-hover-bg: var(--bp-pink-soft); --bs-btn-hover-border-color: var(--bp-pink-soft);
+  --bs-btn-active-color: #000; --bs-btn-active-bg: var(--bp-pink-soft); --bs-btn-active-border-color: var(--bp-pink-soft);
+}
+.btn-outline-secondary {
+  --bs-btn-color: #C9C9D3; --bs-btn-border-color: #5A5A66;
+  --bs-btn-hover-color: #000; --bs-btn-hover-bg: #C9C9D3; --bs-btn-hover-border-color: #C9C9D3;
+  --bs-btn-active-color: #000; --bs-btn-active-bg: #C9C9D3; --bs-btn-active-border-color: #C9C9D3;
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--bp-bad); --bs-btn-border-color: var(--bp-bad);
+  --bs-btn-hover-color: #000; --bs-btn-hover-bg: var(--bp-bad); --bs-btn-hover-border-color: var(--bp-bad);
+  --bs-btn-active-color: #000; --bs-btn-active-bg: var(--bp-bad); --bs-btn-active-border-color: var(--bp-bad);
+}
+.btn-warning {
+  --bs-btn-color: #000; --bs-btn-bg: var(--bp-pink-soft); --bs-btn-border-color: var(--bp-pink-soft);
+  --bs-btn-hover-color: #000; --bs-btn-hover-bg: var(--bp-pink); --bs-btn-hover-border-color: var(--bp-pink);
+  --bs-btn-active-color: #000; --bs-btn-active-bg: var(--bp-pink); --bs-btn-active-border-color: var(--bp-pink);
+}
+.btn-success { --bs-btn-color: #000; --bs-btn-bg: var(--bp-ok); --bs-btn-border-color: var(--bp-ok);
+  --bs-btn-hover-color: #000; --bs-btn-hover-bg: #8CF0C4; --bs-btn-hover-border-color: #8CF0C4;
+  --bs-btn-active-color: #000; --bs-btn-active-bg: #8CF0C4; --bs-btn-active-border-color: #8CF0C4; }
+.btn-light { --bs-btn-color: #000; --bs-btn-bg: #E9E9EE; --bs-btn-border-color: #E9E9EE; }
+.btn-close { filter: invert(1) grayscale(1) brightness(2); }
+a:focus-visible, button:focus-visible, .form-control:focus-visible, .form-select:focus-visible {
+  outline: 3px solid var(--bp-pink-soft); outline-offset: 2px;
+}
+
+/* ---------- Hero and ticket ---------- */
+.ov-hero { background: radial-gradient(ellipse at 15% 0%, rgba(255,79,163,.22), transparent 55%), var(--bp-black); }
+.ov-ticket { background: var(--bp-card); border-color: var(--bp-line); box-shadow: 0 0 40px rgba(255,79,163,.12); }
+.ov-ticket__main h1 { text-shadow: 0 0 28px rgba(255,79,163,.35); }
+.ov-ticket__stub { background: linear-gradient(135deg, var(--bp-pink) 0%, var(--bp-pink-soft) 100%); color: #000; border-color: #000; }
+.ov-ticket__stub h2, .ov-ticket__stub p { color: #000; }
+.ov-ticket__stub::before, .ov-ticket__stub::after { background: var(--bp-black); border-color: var(--bp-line); }
+
+/* ---------- Cards, steps, stats, dashboards ---------- */
+.ov-card, .ov-step, .ov-stat, .ov-dash-head, .ov-table { background: var(--bp-card); border-color: var(--bp-line); color: var(--bp-text); }
+.ov-step__n { background: var(--bp-pink); color: #000; box-shadow: 0 0 14px rgba(255,79,163,.5); }
+.ov-stat { border-left-color: var(--ov-accent); }
+.ov-stat__value { color: #fff; }
+.ov-stat__label, .ov-dl dt { color: var(--bp-muted); }
+.ov-stat--pending   { border-left-color: var(--bp-warn); }
+.ov-stat--confirmed { border-left-color: var(--bp-ok); }
+.ov-stat--cancelled { border-left-color: #8A8A96; }
+.ov-stat--rejected  { border-left-color: var(--bp-bad); }
+.ov-dash-head { border-left: 4px solid var(--bp-pink); }
+.theme-organizer .ov-dash-head { background: linear-gradient(120deg, var(--bp-pink) 0%, var(--bp-pink-soft) 100%); color: #000; border: 0; }
+.theme-organizer .ov-dash-head h1, .theme-organizer .ov-dash-head h2 { color: #000; }
+.theme-organizer .ov-dash-head .text-muted { color: rgba(0,0,0,.72) !important; }
+.theme-organizer .ov-dash-head .btn-warning { --bs-btn-color: var(--bp-pink); --bs-btn-bg: #000; --bs-btn-border-color: #000;
+  --bs-btn-hover-color: #000; --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff; }
+.theme-organizer .ov-dash-head .btn-outline-light { --bs-btn-color: #000; --bs-btn-border-color: #000;
+  --bs-btn-hover-color: var(--bp-pink); --bs-btn-hover-bg: #000; --bs-btn-hover-border-color: #000; }
+.ov-event:hover { box-shadow: 0 0 0 1px var(--bp-pink), 0 .5rem 1.75rem rgba(255,79,163,.28); }
+.ov-event__img, .ov-thumb { background: var(--bp-card-2); }
+.ov-event__cat { background: var(--bp-pink); color: #000; }
+.ov-error-code { color: var(--bp-pink); text-shadow: 0 0 30px rgba(255,79,163,.55); }
+.ov-slot__body { background: var(--bp-card); border-color: var(--bp-line); color: var(--bp-text); }
+.ov-slot input:checked + .ov-slot__body { background: rgba(255,79,163,.14); border-color: var(--bp-pink); box-shadow: 0 0 16px rgba(255,79,163,.25); }
+.ov-slot input:focus-visible + .ov-slot__body { outline-color: var(--bp-pink-soft); }
+
+/* ---------- Status badges (dark-friendly) ---------- */
+.ov-status--pending, .ov-status--unpublished { background: rgba(255,216,102,.14); color: var(--bp-warn); }
+.ov-status--confirmed, .ov-status--published, .ov-status--available { background: rgba(95,227,165,.14); color: var(--bp-ok); }
+.ov-status--cancelled, .ov-status--archived, .ov-status--past { background: rgba(255,255,255,.10); color: #C9C9D3; }
+.ov-status--rejected, .ov-status--booked { background: rgba(255,138,151,.14); color: var(--bp-bad); }
+
+/* ---------- Tables ---------- */
+.ov-table .table { --bs-table-bg: transparent; --bs-table-color: var(--bp-text); --bs-table-border-color: var(--bp-line);
+  --bs-table-hover-bg: rgba(255,79,163,.06); --bs-table-hover-color: var(--bp-text); }
+.ov-table thead th { background: var(--bp-card-2); color: var(--bp-pink-soft); border-bottom: 2px solid var(--bp-pink); }
+.table > :not(caption) > * > * { color: var(--bp-text); }
+
+/* ---------- Forms ---------- */
+.form-label { color: var(--bp-text); }
+.form-control, .form-select { background-color: var(--bp-card-2); color: var(--bp-text); border-color: #3A3A44; }
+.form-control::placeholder { color: #7C7C88; }
+.form-control:focus, .form-select:focus { background-color: var(--bp-card-2); color: var(--bp-text); border-color: var(--bp-pink); box-shadow: 0 0 0 .25rem rgba(255,79,163,.25); }
+.form-control:disabled, .form-control[readonly] { background-color: #101013; color: var(--bp-muted); }
+.form-control.is-invalid, .form-select.is-invalid { border-color: var(--bp-bad); background-image: none; }
+.form-text { color: var(--bp-muted); }
+.form-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23F8B4D0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); }
+.form-select option { background: var(--bp-card-2); color: var(--bp-text); }
+.form-control::file-selector-button { background: var(--bp-pink); color: #000; border: 0; }
+.form-control:hover:not(:disabled):not([readonly])::file-selector-button { background: var(--bp-pink-soft); }
+
+/* ---------- Navigation helpers, lists, breadcrumbs ---------- */
+.nav-pills .nav-link { color: var(--bp-text); border: 1px solid var(--bp-line); margin-right: .35rem; margin-bottom: .35rem; }
+.nav-pills .nav-link:hover { color: var(--bp-pink); border-color: var(--bp-pink); }
+.nav-pills .nav-link.active { background: var(--bp-pink); color: #000; border-color: var(--bp-pink); }
+.breadcrumb { --bs-breadcrumb-divider-color: var(--bp-muted); --bs-breadcrumb-item-active-color: var(--bp-muted); }
+.list-group { --bs-list-group-bg: transparent; --bs-list-group-color: var(--bp-text); --bs-list-group-border-color: var(--bp-line); }
+
+/* ---------- Alerts and confirm dialog ---------- */
+.alert { border-width: 1px; }
+.alert-success   { --bs-alert-color: var(--bp-ok);   --bs-alert-bg: rgba(95,227,165,.10);  --bs-alert-border-color: rgba(95,227,165,.45); }
+.alert-danger    { --bs-alert-color: var(--bp-bad);  --bs-alert-bg: rgba(255,138,151,.10); --bs-alert-border-color: rgba(255,138,151,.45); }
+.alert-warning   { --bs-alert-color: var(--bp-warn); --bs-alert-bg: rgba(255,216,102,.10); --bs-alert-border-color: rgba(255,216,102,.45); }
+.alert-info      { --bs-alert-color: var(--bp-pink-soft); --bs-alert-bg: rgba(255,79,163,.10); --bs-alert-border-color: rgba(255,79,163,.5); }
+.alert-secondary { --bs-alert-color: #C9C9D3; --bs-alert-bg: rgba(255,255,255,.06); --bs-alert-border-color: #4A4A55; }
+.modal-content { background: var(--bp-card); color: var(--bp-text); border: 1px solid var(--bp-pink); box-shadow: 0 0 40px rgba(255,79,163,.3); }
+.modal-header, .modal-footer { border-color: var(--bp-line); }
+
+/* ---------- Footer ---------- */
+.ov-footer { background: #000; color: var(--bp-muted); border-top: 2px solid var(--bp-pink); }
+.ov-footer .bi { color: var(--bp-pink); }

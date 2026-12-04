@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reservation details')}"></head>
+<body class="theme-customer">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/alerts :: alerts}"></div>
+
+<main class="container ov-section">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/customer/reservations}">My reservations</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="|Reservation #${reservation.id}|">Reservation</li>
+        </ol>
+    </nav>
+
+    <div class="ov-card p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+                <h1 class="h3 mb-1" th:text="${reservation.event.eventName}">Event</h1>
+                <p class="text-muted mb-0" th:text="|Reservation #${reservation.id}|">Reservation #1</p>
+            </div>
+            <span th:replace="~{fragments/components :: reservationBadge(${reservation.status})}"></span>
+        </div>
+
+        <dl class="row ov-dl">
+            <div class="col-md-6">
+                <dt>Date</dt>
+                <dd th:text="${#temporals.format(reservation.schedule.eventDate, 'EEEE, MMMM d, yyyy')}">Saturday, January 1, 2028</dd>
+                <dt>Time</dt>
+                <dd th:text="|${#temporals.format(reservation.schedule.startTime, 'h:mm a')} to ${#temporals.format(reservation.schedule.endTime, 'h:mm a')}|">9:00 AM to 11:00 AM</dd>
+                <dt>Location</dt>
+                <dd th:text="${reservation.event.location}">Location</dd>
+            </div>
+            <div class="col-md-6">
+                <dt>Category</dt>
+                <dd th:text="${reservation.event.category}">Category</dd>
+                <dt>Remarks</dt>
+                <dd class="ov-prewrap" th:text="${reservation.remarks != null} ? ${reservation.remarks} : 'None'">None</dd>
+                <dt>Submitted</dt>
+                <dd th:text="${#temporals.format(reservation.createdAt, 'MMM d, yyyy h:mm a')}">Jan 1, 2028 9:00 AM</dd>
+                <dt>Last updated</dt>
+                <dd th:text="${#temporals.format(reservation.updatedAt, 'MMM d, yyyy h:mm a')}">Jan 1, 2028 9:00 AM</dd>
+            </div>
+        </dl>
+
+        <div class="alert alert-warning" th:if="${reservation.status.name() == 'PENDING'}">
+            Waiting for the organizer to confirm your reservation.
+        </div>
+        <div class="alert alert-success" th:if="${reservation.status.name() == 'CONFIRMED'}">
+            Your reservation is confirmed. See you there!
+        </div>
+        <div class="alert alert-secondary" th:if="${reservation.status.name() == 'REJECTED'}">
+            The organizer could not accept this reservation. You are welcome to choose another slot.
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-primary" th:href="@{/customer/reservations}"><i class="bi bi-arrow-left"></i> Back to my reservations</a>
+            <a class="btn btn-outline-primary" th:href="@{/events/{id}(id=${reservation.event.id})}" th:if="${reservation.event.published}">View event</a>
+            <form th:if="${reservation.customerCancellable}" th:action="@{/customer/reservations/{id}/cancel(id=${reservation.id})}" method="post"
+                  data-confirm="Cancel this reservation? The time slot will be released for other customers.">
+                <button type="submit" class="btn btn-danger"><i class="bi bi-x-circle"></i> Cancel reservation</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
